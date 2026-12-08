@@ -1,15 +1,16 @@
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.List;
 
 public class TimerListener implements ActionListener {
     private ArrayList<Car> cars;
-    private CarView frame;
+    private List<CarObserver> observers;
 
     //To receive the need from the reference
-    public TimerListener(ArrayList<Car> cars, CarView frame){
+    public TimerListener(ArrayList<Car> cars, List<CarObserver> observers) {
         this.cars = cars;
-        this.frame = frame;
+        this.observers = observers;
     }
 
     @Override
@@ -25,8 +26,13 @@ public class TimerListener implements ActionListener {
                 car.turnLeft();
                 car.startEngine();
             }
-            frame.drawPanel.moveit(i, x, y);
         }
-        frame.drawPanel.repaint();
+        notifyObservers();
+    }
+
+    private void notifyObservers() {
+        for (CarObserver observer : observers) {
+            observer.actOnModelChange(cars);
+        }
     }
 }

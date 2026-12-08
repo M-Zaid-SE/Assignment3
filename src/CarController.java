@@ -2,6 +2,7 @@ import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.List;
 
 /*
  * This class represents the Controller part in the MVC pattern.
@@ -14,21 +15,19 @@ public class CarController {
     private Timer timer;
 
     // The frame that represents this instance View of the MVC pattern
-    CarView frame;
     ArrayList<Car> cars = new ArrayList<>();
+    private List<CarObserver> observers = new ArrayList<>();
+
+    public void addObserver(CarObserver observer) {
+        observers.add(observer);
+    }
 
     // Initializes the timer in a constructor once frame is available
     public void startTimer() {
-        this.timer = new Timer(delay, new TimerListener(cars, frame));
+        this.timer = new Timer(delay, new TimerListener(cars, observers));
         this.timer.start();
     }
 
-
-    void registerCars() {
-        for (Car car : cars) {
-            frame.drawPanel.addCar(car);
-        }
-    }
 
     void gas(int amount) {
 

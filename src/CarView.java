@@ -4,6 +4,7 @@ import javax.swing.event.ChangeListener;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.List;
 
 /**
  * This class represents the full view of the MVC pattern of your car simulator.
@@ -13,9 +14,25 @@ import java.awt.event.ActionListener;
  * TODO: Write more actionListeners and wire the rest of the buttons
  **/
 
-public class CarView extends JFrame {
+public class CarView extends JFrame implements CarObserver {
     public static final int X = 800;
     public static final int Y = 800;
+
+    public void actOnModelChange(List<Car> cars) {
+        // Makes sure that drawPanel has registered all cars in the list
+        while (drawPanel.points.size() < cars.size()) {
+            Car carToAdd = cars.get(drawPanel.points.size());
+            drawPanel.addCar(carToAdd);
+        }
+        // Updates the positions and repaints
+        for (int i = 0; i < cars.size(); i++) {
+            Car car = cars.get(i);
+            int x = Math.round(car.getX_coordinate());
+            int y = Math.round(car.getY_coordinate());
+            drawPanel.moveit(i, x, y);
+        }
+        drawPanel.repaint();
+    }
 
     // The controller member
     CarController carC;
