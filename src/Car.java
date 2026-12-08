@@ -21,6 +21,9 @@ public abstract class Car implements Movable{
         stopEngine();
     }
 
+    public String getModelName() {
+        return modelName;
+    }
 
     public int getNrDoors() {
         return nrDoors;
