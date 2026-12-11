@@ -10,14 +10,14 @@ public abstract class Car implements Movable{
     public double currentSpeed;
     public Color color;
     public String modelName;
-    public boolean hasTurbo;
-    public boolean turboOn;
+    private Engine engine;
 
-    public Car(int nrDoors, int enginePower, Color color, String modelName) {
+    public Car(int nrDoors, int enginePower, Color color, String modelName, Engine engine) {
         this.nrDoors = nrDoors;
         this.enginePower = enginePower;
         this.color = color;
         this.modelName = modelName;
+        this.engine = engine;
         stopEngine();
     }
 
@@ -53,11 +53,11 @@ public abstract class Car implements Movable{
     }
 
     public void setTurboOn() {
-        if(hasTurbo) { turboOn = true; }
+        engine.setTurbo(true);
     }
 
     public void setTurboOff() {
-        if(hasTurbo) { turboOn = false; }
+        engine.setTurbo(false);
     }
 
     public void setColor(Color clr) {
@@ -72,7 +72,9 @@ public abstract class Car implements Movable{
         currentSpeed = 0;
     }
 
-    public abstract double speedFactor();
+    public double speedFactor() {
+        return engine.getSpeedFactor();
+    }
 
     public void incrementSpeed(double amount) { currentSpeed = getCurrentSpeed() + speedFactor() * amount;}
 

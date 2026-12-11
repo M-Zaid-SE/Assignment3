@@ -5,12 +5,9 @@ public class Volvo240 extends Car {
     public static double trimFactor = 1.25;
 
     public Volvo240() {
-        super(4, 100, Color.black, "Volvo240");
+        super(4, 100, Color.black, "Volvo240", new StandardEngine(100, trimFactor));
     }
 
-    public double speedFactor() {
-        return enginePower * 0.01 * trimFactor;
-    }
 
     // TODO fix this method according to lab pm
     public void gas(double amount) {

@@ -1,4 +1,5 @@
 import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
@@ -11,73 +12,129 @@ import java.util.List;
  */
 
 public class CarController {
-    private final int delay = 50;
-    private Timer timer;
+    public static final int X = 840;
 
-    // The frame that represents this instance View of the MVC pattern
-    ArrayList<Car> cars = new ArrayList<>();
-    private List<CarObserver> observers = new ArrayList<>();
+    CarModel model;
 
-    public void addObserver(CarObserver observer) {
-        observers.add(observer);
+    JPanel panel = new JPanel();
+
+    JPanel controlPanel = new JPanel();
+
+    JPanel gasPanel = new JPanel();
+    JPanel brakePanel = new JPanel();
+    JSpinner gasSpinner;
+    JSpinner brakeSpinner;
+    int gasAmount = 50;
+    int brakeAmount = 0; //added
+    JLabel gasLabel = new JLabel("Amount of gas");
+    JLabel brakeLabel = new JLabel("Amount of brake");
+
+    JButton gasButton = new JButton("Gas");
+    JButton brakeButton = new JButton("Brake");
+    JButton leftButton = new JButton("← Turn left ←");
+    JButton rightButton = new JButton("→ Turn right →");
+    JButton turboOnButton = new JButton("Saab Turbo on");
+    JButton turboOffButton = new JButton("Saab Turbo off");
+
+    JButton startButton = new JButton("Start all cars");
+    JButton stopButton = new JButton("Stop all cars");
+
+
+    public CarController(CarModel model) {
+        this.model = model;
+        initComponents();
     }
 
-    // Initializes the timer in a constructor once frame is available
-    public void startTimer() {
-        this.timer = new Timer(delay, new TimerListener(cars, observers));
-        this.timer.start();
+    private void initComponents() {
+        panel.setLayout(new FlowLayout(FlowLayout.LEFT, 0, 0));
+
+        SpinnerModel spinnerModel =
+                new SpinnerNumberModel(gasAmount, //initial value
+                        0, //min
+                        100, //max
+                        1);//step
+        gasSpinner = new JSpinner(spinnerModel);
+        gasSpinner.addChangeListener(e -> {
+            gasAmount = (int) ((JSpinner) e.getSource()).getValue();
+        });
+
+        gasPanel.setLayout(new BorderLayout());
+        gasPanel.add(gasLabel, BorderLayout.PAGE_START);
+        gasPanel.add(gasSpinner, BorderLayout.PAGE_END);
+
+        panel.add(gasPanel);
+
+        SpinnerModel spinnerModelBrake =
+                new SpinnerNumberModel(brakeAmount, //initial value
+                        0, //min
+                        100, //max
+                        1);//step
+        brakeSpinner = new JSpinner(spinnerModelBrake);
+        brakeSpinner.addChangeListener(e -> {
+            brakeAmount = (int) ((JSpinner) e.getSource()).getValue();
+        });
+
+        brakePanel.setLayout(new BorderLayout());
+        brakePanel.add(brakeLabel, BorderLayout.PAGE_START);
+        brakePanel.add(brakeSpinner, BorderLayout.PAGE_END);
+
+        panel.add(brakePanel);
+
+        controlPanel.setLayout(new GridLayout(2, 4));
+
+        controlPanel.add(gasButton, 0);
+        controlPanel.add(turboOnButton, 1);
+        controlPanel.add(brakeButton, 2);
+        controlPanel.add(turboOffButton, 3);
+        controlPanel.add(leftButton, 4);
+        controlPanel.add(rightButton, 5);
+        controlPanel.setPreferredSize(new Dimension((X / 2) + 4, 200));
+        panel.add(controlPanel);
+        controlPanel.setBackground(Color.CYAN);
+
+
+        startButton.setBackground(Color.blue);
+        startButton.setForeground(Color.green);
+        startButton.setPreferredSize(new Dimension(X / 5 - 15, 200));
+        panel.add(startButton);
+
+        stopButton.setBackground(Color.red);
+        stopButton.setForeground(Color.black);
+        stopButton.setPreferredSize(new Dimension(X / 5 - 15, 200));
+        panel.add(stopButton);
+
+        // This actionListener is for the gas button only
+        // TODO: Create more for each component as necessary
+        gasButton.addActionListener(e -> {
+            model.gas(gasAmount);
+        });
+
+        brakeButton.addActionListener(e -> {
+            model.brake(brakeAmount);
+        });
+
+        leftButton.addActionListener(e -> {
+            model.turnLeft();
+        });
+
+        rightButton.addActionListener(e -> {
+            model.turnRight();
+        });
+
+        stopButton.addActionListener(e -> {
+            model.stopCar();
+        });
+
+        startButton.addActionListener(e -> {
+            model.startCar();
+        });
+
+        turboOnButton.addActionListener(e -> {
+            model.turboOn();
+        });
     }
+}
 
 
-    void gas(int amount) {
 
-        double gas = ((double) amount) / 100;
-        for (Car car : cars) {
-            car.gas(gas);
-        }
-
-    }
-
-    void brake(int amount){
-        double brake = ((double) amount) / 100;
-        for (Car car : cars) {
-            car.brake(brake);
-        }
-    }
-
-    void turnLeft(){
-        for (Car car : cars) {
-            car.turnRight();
-        }
-    }
-
-    void turnRight(){
-        for (Car car : cars) {
-            car.turnLeft();
-        }
-    }
-
-    void stopCar(){
-        for (Car car : cars) {
-            car.stopEngine();
-        }
-    }
-
-    void startCar(){
-        for (Car car : cars) {
-            car.startEngine();
-        }
-    }
-
-    void turboOn() {
-        for (Car car : cars) {
-            car.setTurboOn();
-        }
-    }
-    void turboOff() {
-       for (Car car : cars) {
-           car.setTurboOff();
-            }
-        }
-    }
 

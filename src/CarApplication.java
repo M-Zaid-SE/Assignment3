@@ -1,15 +1,15 @@
 void main() {
-    // Instance of this class
-    CarController cc = new CarController();
+    CarModel model = new CarModel();
 
-    cc.cars.add(new Volvo240());
+    model.cars.add(CarFactory.createVolvo240());
 
-    Saab95 saab = new Saab95();
+    Car saab = CarFactory.createSaab95();
     saab.x_coordinate = 200;
-    cc.cars.add(saab);
+    model.cars.add(saab);
 
-    // Start a new view and send a reference to the controller
-    CarView frame = new CarView("CarSim 1.0", cc);
-    cc.addObserver(frame);
-    cc.startTimer();
+    CarController cc = new CarController(model);
+
+    CarView frame = new CarView("CarSim 1.0", cc.panel);
+    model.addObserver(frame);
+    model.startTimer();
 }
