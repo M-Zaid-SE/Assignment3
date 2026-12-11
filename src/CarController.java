@@ -132,6 +132,8 @@ public class CarController {
         turboOnButton.addActionListener(e -> {
             model.turboOn();
         });
+
+        turboOffButton.addActionListener(e -> model.turboOff());
     }
 }
 
