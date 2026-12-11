@@ -39,6 +39,9 @@ public class CarController {
     JButton startButton = new JButton("Start all cars");
     JButton stopButton = new JButton("Stop all cars");
 
+    JButton addCarButton = new JButton("Add car");
+    JButton removeCarButton = new JButton("Remove car");
+
 
     public CarController(CarModel model) {
         this.model = model;
@@ -80,7 +83,7 @@ public class CarController {
 
         panel.add(brakePanel);
 
-        controlPanel.setLayout(new GridLayout(2, 4));
+        controlPanel.setLayout(new GridLayout(3, 3));
 
         controlPanel.add(gasButton, 0);
         controlPanel.add(turboOnButton, 1);
@@ -88,6 +91,8 @@ public class CarController {
         controlPanel.add(turboOffButton, 3);
         controlPanel.add(leftButton, 4);
         controlPanel.add(rightButton, 5);
+        controlPanel.add(addCarButton, 6);
+        controlPanel.add(removeCarButton, 7);
         controlPanel.setPreferredSize(new Dimension((X / 2) + 4, 200));
         panel.add(controlPanel);
         controlPanel.setBackground(Color.CYAN);
@@ -134,6 +139,10 @@ public class CarController {
         });
 
         turboOffButton.addActionListener(e -> model.turboOff());
+
+        addCarButton.addActionListener(e -> model.addCar());
+
+        removeCarButton.addActionListener(e -> model.removeCar());
     }
 }
 

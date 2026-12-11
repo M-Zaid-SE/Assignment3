@@ -24,6 +24,10 @@ public class CarView extends JFrame implements CarObserver {
             Car carToAdd = cars.get(drawPanel.points.size());
             drawPanel.addCar(carToAdd);
         }
+        while (drawPanel.points.size() > cars.size()) {
+            drawPanel.points.remove(drawPanel.points.size() - 1);
+            drawPanel.images.remove(drawPanel.images.size() - 1);
+        }
         // Updates the positions and repaints
         for (int i = 0; i < cars.size(); i++) {
             Car car = cars.get(i);

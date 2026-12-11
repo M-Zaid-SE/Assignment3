@@ -3,6 +3,7 @@ import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class CarModel {
     private final int delay = 50;
@@ -10,6 +11,7 @@ public class CarModel {
 
     ArrayList<Car> cars = new ArrayList<>();
     private List<CarObserver> observers = new ArrayList<>();
+    private final int maxCars = 5;
 
     public void addObserver(CarObserver observer) {
         observers.add(observer);
@@ -44,6 +46,20 @@ public class CarModel {
             observer.actOnModelChange(cars);
         }
     }
+
+    void addCar() {
+        if (cars.size() >= maxCars) return;
+        Car car;
+        if (new Random().nextBoolean()) car = CarFactory.createVolvo240();
+        else car = CarFactory.createSaab95();
+        car.x_coordinate = new Random().nextInt(600);
+        cars.add(car);
+    }
+
+    void removeCar() {
+        if (cars.isEmpty()) return;
+        cars.remove(cars.size()- 1);
+        }
 
     void gas(int amount) {
 
@@ -95,5 +111,6 @@ public class CarModel {
             car.setTurboOff();
         }
     }
+
 }
 
